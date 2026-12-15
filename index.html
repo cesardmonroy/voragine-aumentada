@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#5a1f1b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Vorágine RA" />
+  <meta name="description" content="Realidad aumentada del Libro Textil Colectivo «Leyendo La vorágine: 100 años bordando historias». UNAD · PIZCBOY1072025" />
+  <link rel="apple-touch-icon" href="icono-192.png" />
+  <link rel="icon" href="icono-192.png" />
+  <title>La Vorágine Aumentada · UNAD</title>
+  <script type="module" crossorigin src="./assets/main-DYdvnIAW.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/main-DeExvcwS.css">
+<link rel="manifest" href="./manifest.webmanifest"></head>
+<body>
+  <!-- Portada -->
+  <section id="portada" class="pantalla activa">
+    <div class="portada-fondo"></div>
+    <div class="portada-caja">
+      <img class="logo" src="a/sellos/cap1.png" alt="" />
+      <p class="antetitulo">Leyendo La vorágine · 100 años bordando historias</p>
+      <h1>La Vorágine<br /><span>Aumentada</span></h1>
+      <p class="lema">Apunta tu celular a las láminas de la cartilla y a las obras bordadas: la novela de José Eustasio Rivera cobra vida.</p>
+      <button id="btn-camara" class="boton principal">📷 Escanear la cartilla</button>
+      <button id="btn-camara-obras" class="boton principal oro">🖼️ Escanear las obras bordadas</button>
+      <button id="btn-libre" class="boton">📖 Explorar sin cartilla</button>
+      <button id="btn-galeria" class="boton">🧵 Galería de obras</button>
+      <button id="btn-guardar" class="boton suave">⬇️ Guardar para usar sin internet</button>
+      <div id="guardado" class="guardado oculto"><div class="barra"><i></i></div><span></span></div>
+      <div id="sellos" class="sellos" title="Sellos de los capítulos que has terminado"></div>
+      <p class="consejo">Usa audífonos o sube el volumen. Necesita permiso de cámara (y de micrófono en dos capítulos).</p>
+      <p class="creditos">UNAD · CEAD Duitama · Zona Centro Boyacá · Proyecto PIZCBOY1072025</p>
+    </div>
+  </section>
+
+  <!-- Selector de capítulos u obras (modo sin cartilla) -->
+  <section id="selector" class="pantalla">
+    <header><button class="volver" data-volver>‹</button><h2 id="selector-titulo">Elige un capítulo</h2></header>
+    <div id="selector-lista" class="rejilla"></div>
+  </section>
+
+  <!-- Escena -->
+  <div id="escena"></div>
+
+  <!-- Capa de interfaz sobre la escena -->
+  <div id="hud" class="oculto">
+    <div class="barra-sup">
+      <button id="btn-salir" class="redondo" aria-label="Salir">✕</button>
+      <div class="titulo-cap"><b id="hud-cap"></b><span id="hud-momento"></span><div id="hud-puntos" class="puntos"></div></div>
+      <button id="btn-foto" class="redondo" aria-label="Tomar foto">📸</button>
+    </div>
+
+    <div id="buscar" class="buscar oculto">
+      <div class="marco"><i></i><i></i><i></i><i></i></div>
+      <p>Apunta a una lámina de la cartilla o a una obra bordada</p>
+      <div id="buscar-miniaturas" class="miniaturas"></div>
+    </div>
+
+    <div id="medidor" class="medidor oculto">
+      <p id="medidor-texto"></p>
+      <div class="barra"><i id="medidor-barra"></i></div>
+      <div id="medidor-nivel" class="nivel"><i></i></div>
+      <button id="medidor-alterno" class="boton mini oculto"></button>
+    </div>
+
+    <div id="subtitulo" class="subtitulo oculto">
+      <img id="avatar" class="avatar" src="a/personajes/narrador_0.png" alt="" />
+      <div class="sub-cuerpo">
+        <b id="sub-nombre">Arturo Cova</b>
+        <p id="sub-texto"></p>
+      </div>
+      <div class="controles">
+        <button id="btn-atras" aria-label="Anterior">⏮</button>
+        <button id="btn-pausa" aria-label="Pausa">⏸</button>
+        <button id="btn-siguiente" aria-label="Siguiente">⏭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ventana para ampliar obras e imágenes -->
+  <div id="modal" class="modal oculto">
+    <div class="modal-caja">
+      <button class="cerrar" data-cerrar>✕</button>
+      <img id="modal-img" alt="" />
+      <div id="modal-texto"></div>
+    </div>
+  </div>
+
+  <div id="aviso" class="aviso oculto"></div>
+  <div id="cargando" class="cargando oculto"><div class="hilo"></div><p>Preparando la realidad aumentada…</p></div>
+
+</body>
+</html>
